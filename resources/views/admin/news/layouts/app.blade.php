@@ -89,6 +89,14 @@
                 </a>
             </li>
 
+            <!-- Nav Item: Tag -->
+            <li class="nav-item {{ request()->is('admin/tags*') ? 'active' : '' }}">
+                <a class="nav-link" href="{{ route('tags.index') }}">
+                    <i class="fas fa-fw fa-hashtag"></i>
+                    <span>Tag</span>
+                </a>
+            </li>
+
             <!-- Nav Item: Pengguna -->
             <li class="nav-item {{ request()->is('admin/users*') ? 'active' : '' }}">
                 <a class="nav-link" href="{{ route('users.index') }}">

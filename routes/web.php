@@ -7,6 +7,7 @@ use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\NewsController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\TagController;
 use App\Models\Article;
 use App\Models\Category;
 use App\Models\User;
@@ -16,6 +17,9 @@ use Illuminate\Support\Facades\Auth;
 Route::get('/', function () {
     return view('dashboard');
 });
+
+// Route publik untuk detail berita
+Route::get('/berita/{slug}', [ArticleController::class, 'show'])->name('berita.show');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -31,10 +35,11 @@ Route::middleware('auth')->group(function () {
         Route::get('/news', [NewsController::class, 'index'])->name('admin.news.index');
         Route::get('/products', [ProductController::class, 'index'])->name('admin.products.index');
         
-        // CRUD Routes Pertemuan 14
+        // CRUD Routes Pertemuan 14 & 15
         Route::resource('users', UserController::class);
         Route::resource('categories', CategoryController::class);
         Route::resource('articles', ArticleController::class);
+        Route::resource('tags', TagController::class);
     });
 });
 

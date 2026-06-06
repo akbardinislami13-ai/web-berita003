@@ -14,7 +14,10 @@ class TagSeeder extends Seeder
 {
     $tags = ['promo', 'diskon', 'terbaru', 'murah', 'premium', 'viral', 'limited', 'cod', 'import', 'lokal'];
     foreach ($tags as $tag) {
-        \App\Models\Tag::create(['name' => $tag]);
+        \App\Models\Tag::create([
+            'name' => $tag,
+            'slug' => \Illuminate\Support\Str::slug($tag)
+        ]);
     }
 }
 }

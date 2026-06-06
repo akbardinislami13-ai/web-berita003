@@ -40,6 +40,20 @@
                     @enderror
                 </div>
                 <div class="form-group">
+                    <label>Tags</label>
+                    <div class="row">
+                        @foreach($tags as $tag)
+                            <div class="col-md-3">
+                                <div class="custom-control custom-checkbox">
+                                    <input type="checkbox" name="tags[]" value="{{ $tag->id }}" class="custom-control-input" id="tag{{ $tag->id }}" 
+                                        {{ (is_array(old('tags')) && in_array($tag->id, old('tags'))) || $article->tags->contains($tag->id) ? 'checked' : '' }}>
+                                    <label class="custom-control-label" for="tag{{ $tag->id }}">{{ $tag->name }}</label>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+                <div class="form-group">
                     <label>Gambar (Biarkan kosong jika tidak ingin mengubah)</label>
                     @if($article->image)
                         <div class="mb-2">

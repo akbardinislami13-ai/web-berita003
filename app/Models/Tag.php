@@ -9,10 +9,18 @@ class Tag extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name'];
+    protected $fillable = ['name', 'slug'];
 
     public function products()
     {
         return $this->belongsToMany(Product::class, 'product_tag');
+    }
+
+    /**
+     * Relasi Many-to-Many ke model Article
+     */
+    public function articles()
+    {
+        return $this->belongsToMany(Article::class);
     }
 }

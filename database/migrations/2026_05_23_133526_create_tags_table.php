@@ -10,7 +10,8 @@ return new class extends Migration
     {
         Schema::create('tags', function (Blueprint $table) {
             $table->id();
-            $table->string('name'); // <-- PASTIKAN BARIS INI ADA DAN HURUF KECIL SEMUA
+            $table->string('name');
+            $table->string('slug')->unique();
             $table->timestamps();
         });
     }
